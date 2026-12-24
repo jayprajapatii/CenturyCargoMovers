@@ -1,0 +1,25 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.hero-section {
+    background-color: #e9f1ff;
+    padding: 80px 20px;
+    border-radius: 12px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    transition: 0.3s ease;
+}
+
+footer {
+    margin-top: 40px;
+}
