@@ -1,0 +1,60 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Transport Services | {{ company.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-heading text-center">
+
+    <h1>Our Transport Services</h1>
+
+    <p>
+        Explore the transportation services available
+        in this demonstration website.
+    </p>
+
+</section>
+
+<div class="row g-4">
+
+    {% for service in services %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card service-card shadow-sm h-100 p-4">
+
+                <div class="service-icon">
+                    {{ service.icon }}
+                </div>
+
+                <h4>{{ service.title }}</h4>
+
+                <p>{{ service.description }}</p>
+
+                <a href="{% url 'transport_requests:request_quote' %}"
+                   class="btn btn-outline-primary mt-auto">
+
+                    Request a Quote
+
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-info">
+                No transport services are currently available.
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

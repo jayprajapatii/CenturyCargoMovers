@@ -1,21 +1,30 @@
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark main-navbar">
+
     <div class="container">
 
         <a class="navbar-brand fw-bold"
            href="{% url 'core:home' %}">
+
+            <span class="logo-box">CCM</span>
+
             Century Cargo Movers
+
         </a>
 
         <button class="navbar-toggler"
                 type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#mainNavbar">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto">
+        <div class="collapse navbar-collapse"
+             id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
 
                 <li class="nav-item">
                     <a class="nav-link"
@@ -25,25 +34,48 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#services">
+                    <a class="nav-link"
+                       href="{% url 'core:about' %}">
+                        About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:services' %}">
                         Services
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#contact">
-                        Contact
+                    <a class="nav-link"
+                       href="{% url 'core:service_areas' %}">
+                        Service Areas
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="/admin/">
-                        Admin
+                    <a class="nav-link"
+                       href="{% url 'core:contact' %}">
+                        Contact
                     </a>
                 </li>
 
+                <li class="nav-item ms-lg-3">
+
+                    <a class="btn btn-warning fw-semibold"
+                       href="{% url 'transport_requests:request_quote' %}">
+
+                        Request a Quote
+
+                    </a>
+
+                </li>
+
             </ul>
+
         </div>
 
     </div>
+
 </nav>

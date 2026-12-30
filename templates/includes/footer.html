@@ -1,8 +1,77 @@
-<footer class="bg-dark text-white text-center py-3 mt-5">
-    <div class="container">
-        <p class="mb-0">
-            &copy; 2026 Century Cargo Movers.
-            All Rights Reserved.
-        </p>
+
+<footer class="site-footer">
+
+    <div class="container py-5">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <h4>{{ company.name }}</h4>
+
+                <p>{{ company.tagline }}</p>
+
+                <p>
+                    {{ company.description }}
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h5>Quick Links</h5>
+
+                <ul class="list-unstyled footer-links">
+
+                    <li>
+                        <a href="{% url 'core:home' %}">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'core:about' %}">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'core:services' %}">Services</a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'core:service_areas' %}">
+                            Service Areas
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{% url 'core:contact' %}">Contact</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h5>Contact Information</h5>
+
+                <p>Phone: {{ company.phone }}</p>
+
+                <p>Email: {{ company.email }}</p>
+
+                <p>Address: {{ company.address }}</p>
+
+                <p>Hours: {{ company.working_hours }}</p>
+
+            </div>
+
+        </div>
+
     </div>
+
+    <div class="footer-bottom text-center py-3">
+
+        &copy; 2026 {{ company.name }}.
+        All Rights Reserved.
+
+    </div>
+
 </footer>

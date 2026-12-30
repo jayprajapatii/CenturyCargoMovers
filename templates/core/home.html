@@ -1,0 +1,107 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | {{ company.name }}{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-7">
+
+            <span class="badge bg-warning text-dark mb-3">
+                TRANSPORT AND LOGISTICS
+            </span>
+
+            <h1 class="display-4 fw-bold">
+                {{ company.tagline }}
+            </h1>
+
+            <p class="lead mt-3">
+                {{ company.description }}
+            </p>
+
+            <a href="{% url 'transport_requests:request_quote' %}"
+               class="btn btn-warning btn-lg mt-3">
+                Request a Quote
+            </a>
+
+            <a href="{% url 'core:services' %}"
+               class="btn btn-outline-light btn-lg mt-3">
+                Explore Services
+            </a>
+
+        </div>
+
+        <div class="col-lg-5 mt-4">
+
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80"
+                 alt="Cargo transportation"
+                 class="img-fluid rounded shadow">
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5">
+
+    <div class="text-center mb-5">
+
+        <h2>Our Transport Services</h2>
+
+        <p>
+            Explore our transportation and shipment solutions.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for service in services %}
+
+            <div class="col-md-4">
+
+                <div class="card service-card h-100 p-4">
+
+                    <div class="service-icon">
+                        {{ service.icon }}
+                    </div>
+
+                    <h4>{{ service.title }}</h4>
+
+                    <p>{{ service.description }}</p>
+
+                    <a href="{% url 'core:services' %}">
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<section class="py-5 text-center bg-light rounded">
+
+    <h2>Need Transportation Services?</h2>
+
+    <p>
+        Submit your cargo and transportation requirements.
+    </p>
+
+    <a href="{% url 'transport_requests:request_quote' %}"
+       class="btn btn-primary btn-lg">
+        Get a Quote
+    </a>
+
+</section>
+
+{% endblock %}

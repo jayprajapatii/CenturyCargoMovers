@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Service Areas | {{ company.name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-heading text-center">
+
+    <h1>Our Service Areas</h1>
+
+    <p>
+        Explore sample pickup and delivery locations.
+    </p>
+
+</section>
+
+<div class="row g-4">
+
+    {% for area in areas %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card service-card shadow-sm p-4 h-100">
+
+                <div class="service-icon">
+                    📍
+                </div>
+
+                <h4>{{ area.name }}</h4>
+
+                <p>{{ area.state }}</p>
+
+                <p>{{ area.description }}</p>
+
+                <a href="{% url 'transport_requests:request_quote' %}"
+                   class="btn btn-outline-primary mt-auto">
+
+                    Request Transportation
+
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-info">
+                Service area information is currently unavailable.
+            </div>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
